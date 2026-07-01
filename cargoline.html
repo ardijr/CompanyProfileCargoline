@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cargoline — Jasa Import China ke Indonesia</title>
+<meta name="description" content="Cargoline: forwarder import China ke Indonesia. Laut, udara, borongan, jasa pembelian, custom clearance. Tracking transparan dari gudang China sampai pintu Anda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1F3D;
+    --ink-2:#152a52;
+    --cream:#F3EEE1;
+    --cream-2:#EAE3D2;
+    --stamp:#C1432A;
+    --stamp-dark:#9c3520;
+    --steel:#4C6B8A;
+    --chalk:#FAF8F3;
+    --graphite:#23262B;
+    --line: rgba(15,31,61,0.14);
+    --line-dark: rgba(250,248,243,0.16);
+    --radius: 14px;
+    --disp: 'Oswald', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:var(--body);
+    color:var(--graphite);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  h1,h2,h3,h4{font-family:var(--disp);text-transform:uppercase;letter-spacing:0.01em;margin:0;line-height:1.05;}
+  p{margin:0;line-height:1.6;}
+  .mono{font-family:var(--mono);}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--stamp);
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1.5px;background:var(--stamp);display:inline-block;}
+  :focus-visible{outline:2.5px solid var(--stamp);outline-offset:3px;}
+  ::selection{background:var(--stamp);color:var(--chalk);}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:var(--body);font-weight:600;font-size:0.95rem;
+    padding:14px 26px;border-radius:999px;border:1.5px solid transparent;
+    cursor:pointer;text-decoration:none;transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--stamp);color:var(--chalk);}
+  .btn-primary:hover{background:var(--stamp-dark);}
+  .btn-ghost{background:transparent;color:var(--chalk);border-color:var(--line-dark);}
+  .btn-ghost:hover{border-color:var(--chalk);}
+  .btn-dark{background:var(--ink);color:var(--chalk);}
+  .btn-dark:hover{background:var(--ink-2);}
+  .btn-outline{background:transparent;color:var(--ink);border-color:var(--line);}
+  .btn-outline:hover{border-color:var(--ink);}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(15,31,61,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;color:var(--chalk);}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-size:1.25rem;font-weight:600;letter-spacing:0.02em;}
+  .brand-mark{
+    width:34px;height:34px;border-radius:8px;background:var(--stamp);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:0.8rem;font-weight:600;color:var(--chalk);
+    transform:rotate(-4deg);
+  }
+  .nav-links{display:flex;gap:30px;font-size:0.92rem;font-weight:500;}
+  .nav-links a{text-decoration:none;opacity:0.85;transition:opacity .2s;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:flex;gap:12px;align-items:center;}
+  .nav-toggle{display:none;background:none;border:none;color:var(--chalk);font-size:1.6rem;cursor:pointer;}
+
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .nav-cta .btn-ghost{display:none;}
+  }
+
+  /* Hero */
+  .hero{
+    background:radial-gradient(1100px 550px at 82% -10%, #1c3a6e 0%, var(--ink) 55%);
+    color:var(--chalk);
+    padding:64px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(2.3rem,4.6vw,3.6rem);margin-bottom:22px;}
+  .hero h1 em{font-style:normal;color:var(--stamp);}
+  .hero .lede{font-size:1.08rem;color:#CBD8E8;max-width:480px;margin-bottom:32px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px;}
+  .trust-mini{display:flex;gap:26px;flex-wrap:wrap;}
+  .trust-mini div{font-family:var(--mono);}
+  .trust-mini strong{display:block;font-size:1.3rem;color:var(--chalk);}
+  .trust-mini span{font-size:0.72rem;color:#9FB3CC;letter-spacing:0.03em;}
+
+  /* Manifest ticket */
+  .ticket{
+    background:var(--chalk);
+    color:var(--graphite);
+    border-radius:16px;
+    padding:26px 26px 22px;
+    box-shadow:0 30px 60px -18px rgba(0,0,0,0.55);
+    position:relative;
+    transform:rotate(1.4deg);
+  }
+  .ticket::before{
+    content:"";position:absolute;top:50%;left:-11px;width:22px;height:22px;
+    background:var(--ink);border-radius:50%;transform:translateY(-50%);
+  }
+  .ticket-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+  .ticket-head .mono{font-size:0.68rem;letter-spacing:0.08em;color:var(--steel);text-transform:uppercase;}
+  .ticket-id{font-family:var(--mono);font-size:1rem;font-weight:600;margin-top:4px;}
+  .stamp-badge{
+    width:64px;height:64px;border-radius:50%;border:2.5px solid var(--stamp);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:var(--stamp);font-family:var(--mono);font-size:0.56rem;letter-spacing:0.04em;
+    transform:rotate(-12deg);font-weight:600;line-height:1.15;
+    flex-shrink:0;
+  }
+  .route-row{display:flex;align-items:center;justify-content:space-between;margin:22px 0 8px;}
+  .route-city{font-family:var(--disp);font-size:1.15rem;}
+  .route-city span{display:block;font-family:var(--mono);font-size:0.62rem;color:var(--steel);text-transform:uppercase;margin-top:2px;letter-spacing:0.05em;}
+  .route-line{flex:1;height:2px;background:repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 11px);margin:0 14px;position:relative;top:9px;}
+  .route-line .plane{
+    position:absolute;top:-8px;left:38%;width:18px;height:18px;border-radius:50%;
+    background:var(--stamp);animation:sail 3.2s ease-in-out infinite;
+  }
+  @keyframes sail{0%,100%{left:8%;}50%{left:82%;}}
+  .stage-row{display:flex;justify-content:space-between;margin-top:26px;padding-top:16px;border-top:1px dashed var(--line);}
+  .stage{text-align:center;flex:1;font-family:var(--mono);font-size:0.6rem;color:var(--steel);text-transform:uppercase;letter-spacing:0.02em;}
+  .stage .dot{width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 auto 6px;}
+  .stage.done .dot{background:var(--stamp);}
+  .ticket-perf{
+    display:flex;justify-content:space-between;margin-top:18px;padding-top:14px;
+    border-top:1px dashed var(--line);font-family:var(--mono);font-size:0.7rem;color:var(--steel);
+  }
+  .ticket-perf b{color:var(--graphite);}
+
+  @media(max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .ticket{transform:none;margin-top:10px;}
+  }
+
+  /* Section generic */
+  section{padding:86px 0;}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.4rem);}
+  .section-head p{margin-top:14px;font-size:1.02rem;color:#4b4f57;}
+  .dark{background:var(--ink);color:var(--chalk);}
+  .dark .section-head p{color:#B7C4D6;}
+  .dark h2{color:var(--chalk);}
+
+  /* Cek Resi */
+  .track-panel{
+    background:var(--chalk);border:1px solid var(--line);border-radius:var(--radius);
+    padding:34px;display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;
+    box-shadow:0 18px 40px -24px rgba(15,31,61,0.35);
+  }
+  .track-panel label{display:block;font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--steel);margin-bottom:8px;}
+  .track-panel input{
+    width:100%;padding:14px 16px;border-radius:10px;border:1.5px solid var(--line);
+    font-family:var(--mono);font-size:0.95rem;background:var(--cream);color:var(--graphite);
+  }
+  .track-panel input:focus{border-color:var(--stamp);}
+  #trackResult{
+    margin-top:22px;padding:20px;border-radius:10px;background:var(--cream-2);
+    display:none;font-family:var(--mono);font-size:0.85rem;
+  }
+  #trackResult.show{display:block;}
+  #trackResult .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);}
+  #trackResult .row:last-child{border-bottom:none;}
+  @media(max-width:640px){.track-panel{grid-template-columns:1fr;}}
+
+  /* Layanan */
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .service-card{
+    background:var(--chalk);border-radius:var(--radius);padding:30px 26px;
+    border:1px solid var(--line);transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .service-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -22px rgba(15,31,61,0.4);}
+  .service-num{font-family:var(--mono);font-size:0.75rem;color:var(--stamp);margin-bottom:14px;}
+  .service-card h3{font-size:1.15rem;margin-bottom:10px;}
+  .service-card p{font-size:0.92rem;color:#4b4f57;}
+  @media(max-width:900px){.service-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.service-grid{grid-template-columns:1fr;}}
+
+  /* Alur proses */
+  .flow{position:relative;}
+  .flow-line{position:absolute;top:22px;left:0;right:0;height:1px;background:var(--line-dark);display:none;}
+  .flow-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;}
+  .flow-step{position:relative;}
+  .flow-step .n{
+    font-family:var(--mono);font-size:0.95rem;color:var(--stamp);
+    width:44px;height:44px;border:1.5px solid var(--stamp);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:var(--ink);
+  }
+  .flow-step h4{font-size:0.88rem;color:var(--chalk);margin-bottom:8px;letter-spacing:0.01em;}
+  .flow-step p{font-size:0.82rem;color:#AAB8CC;}
+  @media(max-width:980px){.flow-grid{grid-template-columns:repeat(4,1fr);}}
+  @media(max-width:640px){.flow-grid{grid-template-columns:repeat(2,1fr);}}
+
+  /* Kalkulator */
+  .calc-panel{
+    background:var(--chalk);border-radius:var(--radius);border:1px solid var(--line);
+    padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;
+  }
+  .calc-form label{display:block;font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--steel);margin:16px 0 8px;}
+  .calc-form label:first-child{margin-top:0;}
+  .calc-form input, .calc-form select{
+    width:100%;padding:13px 14px;border-radius:9px;border:1.5px solid var(--line);
+    font-family:var(--body);font-size:0.95rem;background:var(--cream);
+  }
+  .calc-result{background:var(--ink);color:var(--chalk);border-radius:12px;padding:26px;display:flex;flex-direction:column;justify-content:center;}
+  .calc-result .label{font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;color:#9FB3CC;letter-spacing:0.05em;}
+  .calc-result .value{font-family:var(--disp);font-size:2.1rem;margin:8px 0 4px;color:var(--stamp);}
+  .calc-result .sub{font-size:0.82rem;color:#AAB8CC;}
+  .calc-result .disclaimer{margin-top:18px;font-size:0.72rem;color:#7C8CA5;border-top:1px dashed var(--line-dark);padding-top:14px;}
+  @media(max-width:800px){.calc-panel{grid-template-columns:1fr;}}
+
+  /* Kenapa kami */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .why-item{background:var(--chalk);padding:30px;}
+  .why-item h4{font-size:1rem;margin-bottom:10px;}
+  .why-item p{font-size:0.88rem;color:#4b4f57;}
+  @media(max-width:900px){.why-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.why-grid{grid-template-columns:1fr;}}
+
+  /* Testimoni */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .testi-card{background:var(--ink-2);border-radius:var(--radius);padding:28px;border:1px solid var(--line-dark);}
+  .testi-card p{font-size:0.94rem;color:#DCE5F0;margin-bottom:18px;}
+  .testi-who{display:flex;align-items:center;gap:12px;}
+  .testi-avatar{width:38px;height:38px;border-radius:50%;background:var(--stamp);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:0.8rem;color:var(--chalk);}
+  .testi-who .name{font-size:0.88rem;font-weight:600;color:var(--chalk);}
+  .testi-who .role{font-size:0.76rem;color:#9FB3CC;}
+  .testi-note{margin-top:26px;font-size:0.76rem;color:#7C8CA5;font-family:var(--mono);}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* FAQ */
+  .faq{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:20px 4px;display:flex;justify-content:space-between;align-items:center;
+    font-family:var(--body);font-weight:600;font-size:1rem;color:var(--graphite);
+  }
+  .faq-q .icon{font-family:var(--mono);color:var(--stamp);transition:transform .2s;}
+  .faq-item.open .faq-q .icon{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-a p{padding:0 4px 20px;color:#4b4f57;font-size:0.94rem;}
+
+  /* CTA banner */
+  .cta-banner{
+    background:linear-gradient(120deg, var(--stamp) 0%, var(--stamp-dark) 100%);
+    color:var(--chalk);border-radius:20px;padding:52px;
+    display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+  }
+  .cta-banner h2{font-size:clamp(1.5rem,2.6vw,2rem);max-width:480px;}
+  .cta-banner .btn-dark{background:var(--ink);}
+
+  /* Footer */
+  footer{background:var(--ink);color:#B7C4D6;padding:64px 0 28px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:50px;}
+  .foot-grid h5{font-family:var(--mono);font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--chalk);margin-bottom:16px;}
+  .foot-grid p, .foot-grid a{font-size:0.88rem;line-height:1.9;text-decoration:none;color:#AAB8CC;}
+  .foot-grid a:hover{color:var(--chalk);}
+  .foot-brand p{max-width:280px;color:#8FA0B8;margin-top:14px;}
+  .foot-bottom{border-top:1px solid var(--line-dark);padding-top:24px;display:flex;justify-content:space-between;font-size:0.78rem;color:#7C8CA5;flex-wrap:wrap;gap:10px;}
+  @media(max-width:900px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .route-line .plane{animation:none;left:45%;}
+    .btn, .service-card, .faq-a{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav wrap">
+    <div class="brand"><span class="brand-mark">CL</span>Cargoline</div>
+    <nav class="nav-links">
+      <a href="#layanan">Layanan</a>
+      <a href="#lacak">Lacak Kiriman</a>
+      <a href="#proses">Alur Import</a>
+      <a href="#estimasi">Estimasi Biaya</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#lacak" class="btn btn-ghost">Lacak Kiriman</a>
+      <a href="https://wa.me/6281234567890" class="btn btn-primary" target="_blank" rel="noopener">Konsultasi via WA</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" style="color:#FF8A65">FORWARDER IMPORT CHINA — INDONESIA</div>
+      <h1>Import dari China, <em>transparan</em> dari gudang sampai gudang.</h1>
+      <p class="lede">Cargoline mengurus penjemputan di seller, konsolidasi di gudang China, pengiriman laut/udara, hingga bea cukai — Anda cukup pantau progresnya lewat satu nomor manifest.</p>
+      <div class="hero-ctas">
+        <a href="#estimasi" class="btn btn-primary">Hitung Estimasi Biaya</a>
+        <a href="#lacak" class="btn btn-ghost">Lacak Kiriman Saya</a>
+      </div>
+      <div class="trust-mini">
+        <div><strong>8+</strong><span>Tahun Beroperasi</span></div>
+        <div><strong>12.000+</strong><span>Kiriman Selesai</span></div>
+        <div><strong>3</strong><span>Gudang di China</span></div>
+        <div><strong>98%</strong><span>Estimasi Waktu Akurat</span></div>
+      </div>
+    </div>
+
+    <div class="ticket">
+      <div class="ticket-head">
+        <div>
+          <div class="mono">Manifest Kiriman</div>
+          <div class="ticket-id">CL-249871-ID</div>
+        </div>
+        <div class="stamp-badge">TERVERIFIKASI<br>PPJK LEGAL</div>
+      </div>
+
+      <div class="route-row">
+        <div class="route-city">CHINA<span>Gudang Asal</span></div>
+        <div class="route-line"><div class="plane"></div></div>
+        <div class="route-city">INDONESIA<span>Gudang Tujuan</span></div>
+      </div>
+
+      <div class="stage-row">
+        <div class="stage done"><div class="dot"></div>Pickup</div>
+        <div class="stage done"><div class="dot"></div>Ekspor</div>
+        <div class="stage done"><div class="dot"></div>Berlayar</div>
+        <div class="stage"><div class="dot"></div>Cukai</div>
+        <div class="stage"><div class="dot"></div>Tiba</div>
+      </div>
+
+      <div class="ticket-perf">
+        <span>Moda: <b>LAUT · LCL</b></span>
+        <span>ETA: <b>18 Jul 2026</b></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CEK RESI -->
+<section id="lacak">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lacak Kiriman</div>
+      <h2>Cek posisi barang Anda</h2>
+      <p>Masukkan nomor manifest yang dikirim tim Cargoline setelah barang tiba di gudang China.</p>
+    </div>
+    <div class="track-panel">
+      <div>
+        <label for="trackInput">Nomor Manifest</label>
+        <input id="trackInput" class="mono" type="text" placeholder="Contoh: CL-249871-ID" value="CL-249871-ID">
+      </div>
+      <button class="btn btn-primary" onclick="doTrack()">Lacak Sekarang</button>
+    </div>
+    <div id="trackResult"></div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section id="layanan" style="background:var(--cream-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Layanan</div>
+      <h2>Pilih jalur pengiriman sesuai kebutuhan</h2>
+      <p>Dari kiriman sample ringan sampai kontainer penuh, semua bisa lewat satu forwarder.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-num">01 / LAUT — FCL</div>
+        <h3>Full Container Load</h3>
+        <p>Sewa kontainer 20ft/40ft sendiri untuk volume besar. Cocok untuk restock rutin dengan kuantitas besar.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02 / LAUT — LCL</div>
+        <h3>Konsolidasi Kontainer</h3>
+        <p>Barang digabung dengan kiriman lain dalam satu kontainer. Hemat biaya untuk volume kecil–menengah.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03 / UDARA</div>
+        <h3>Udara Express</h3>
+        <p>6–10 hari sampai gudang Indonesia. Untuk barang mendesak, ringan, atau bernilai tinggi.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04 / TITIP BELI</div>
+        <h3>Jasa Pembelian</h3>
+        <p>Belanjakan dan bayar langsung ke seller Taobao, 1688, atau Alibaba — tanpa perlu kartu kredit luar negeri.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05 / BORONGAN</div>
+        <h3>All-in ke Alamat</h3>
+        <p>Satu harga dari gudang China sampai depan pintu Anda, sudah termasuk bea masuk dan ongkir lokal.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06 / CUSTOMS</div>
+        <h3>Custom Clearance</h3>
+        <p>Pengurusan dokumen dan bea cukai untuk kiriman yang sudah Anda kirim lewat forwarder lain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUR PROSES -->
+<section id="proses" class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#FF8A65">Alur Import</div>
+      <h2>Tujuh tahap, satu nomor manifest</h2>
+      <p>Urutan sebenarnya dari sebuah pengiriman — Anda bisa memantau di tahap mana barang Anda berada sekarang.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-grid">
+        <div class="flow-step"><div class="n">01</div><h4>Order &amp; PO</h4><p>Kirim link produk atau PO, tim hitung estimasi awal.</p></div>
+        <div class="flow-step"><div class="n">02</div><h4>Pickup Gudang</h4><p>Barang dijemput dari seller, dikonsolidasi di gudang China.</p></div>
+        <div class="flow-step"><div class="n">03</div><h4>Deklarasi Ekspor</h4><p>Dokumen ekspor &amp; packing list disiapkan.</p></div>
+        <div class="flow-step"><div class="n">04</div><h4>Berlayar / Terbang</h4><p>Kiriman berangkat, tracking manifest aktif.</p></div>
+        <div class="flow-step"><div class="n">05</div><h4>Bea Cukai</h4><p>Proses customs clearance di pelabuhan/bandara.</p></div>
+        <div class="flow-step"><div class="n">06</div><h4>Sortir Gudang</h4><p>Barang disortir per pelanggan di gudang Indonesia.</p></div>
+        <div class="flow-step"><div class="n">07</div><h4>Kirim ke Alamat</h4><p>Dikirim ekspedisi lokal ke pintu Anda.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KALKULATOR -->
+<section id="estimasi">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Estimasi Biaya</div>
+      <h2>Perkirakan ongkos kirim Anda</h2>
+      <p>Angka di bawah adalah estimasi kasar berdasarkan berat dan moda kirim — harga final ditentukan lewat konsultasi.</p>
+    </div>
+    <div class="calc-panel">
+      <div class="calc-form">
+        <label for="calcWeight">Berat Kiriman (kg)</label>
+        <input id="calcWeight" type="number" min="1" value="50">
+
+        <label for="calcMode">Moda Pengiriman</label>
+        <select id="calcMode">
+          <option value="lcl">Laut — LCL (25–35 hari)</option>
+          <option value="udara">Udara Express (6–10 hari)</option>
+          <option value="fcl">Laut — FCL (perlu quotation)</option>
+        </select>
+
+        <div style="margin-top:22px;">
+          <button class="btn btn-dark" onclick="doCalc()" type="button">Hitung Estimasi</button>
+        </div>
+      </div>
+      <div class="calc-result" id="calcResult">
+        <div class="label">Estimasi Biaya</div>
+        <div class="value" id="calcValue">—</div>
+        <div class="sub" id="calcSub">Isi berat &amp; pilih moda, lalu klik hitung.</div>
+        <div class="disclaimer">*Estimasi kasar untuk gambaran awal, bukan penawaran resmi. Harga final tergantung volume, jenis barang, dan kurs berjalan.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KENAPA KAMI -->
+<section style="background:var(--cream-2);">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Kenapa Cargoline</div>
+      <h2>Dibangun untuk importir yang butuh kepastian</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><h4>Gudang Sendiri di China</h4><p>Beberapa titik konsolidasi di China, jadi barang dari banyak seller bisa digabung sebelum berangkat.</p></div>
+      <div class="why-item"><h4>PPJK Berizin Resmi</h4><p>Proses bea cukai ditangani tim customs broker berlisensi, dokumen lengkap dan sesuai regulasi.</p></div>
+      <div class="why-item"><h4>Asuransi Kargo Opsional</h4><p>Lindungi nilai barang Anda selama perjalanan dengan tambahan asuransi pengiriman.</p></div>
+      <div class="why-item"><h4>Tracking Real-Time</h4><p>Satu nomor manifest untuk memantau tahap demi tahap, dari CS yang responsif.</p></div>
+      <div class="why-item"><h4>Tanpa Minimum Order Berat</h4><p>Konsolidasi efisien membuat kiriman kecil tetap masuk hitungan tanpa syarat rumit.</p></div>
+      <div class="why-item"><h4>Pembayaran Langsung RMB</h4><p>Transfer langsung ke rekening supplier China tanpa perlu kartu kredit internasional.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#FF8A65">Testimoni</div>
+      <h2>Cerita dari pelanggan Cargoline</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>"Estimasi waktu yang dikasih di awal ternyata cocok sama kedatangan aktual. Untuk stok toko online, ini penting banget."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">RH</div>
+          <div><div class="name">Rani H.</div><div class="role">Reseller Fashion, Bandung</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Awalnya ragu soal bea cukai, tapi ternyata semua dokumen sudah diurus tim mereka. Tinggal terima barang di gudang."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">DA</div>
+          <div><div class="name">Deni A.</div><div class="role">Pemilik Toko Elektronik, Surabaya</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <p>"Pakai jasa pembelian buat belanja langsung dari 1688, jadi nggak perlu ribet cari agen terpisah."</p>
+        <div class="testi-who">
+          <div class="testi-avatar">SW</div>
+          <div><div class="name">Sinta W.</div><div class="role">Importir Aksesoris, Jakarta</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-note">*Testimoni bersifat ilustrasi untuk contoh tampilan — ganti dengan testimoni pelanggan asli sebelum publish.</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">FAQ</div>
+      <h2>Pertanyaan yang sering ditanyakan</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <button class="faq-q">Berapa lama waktu pengiriman?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Laut LCL sekitar 25–35 hari, laut FCL tergantung jadwal kapal, dan udara express 6–10 hari sejak barang tiba di gudang China.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bagaimana cara pembayaran?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Pembayaran ongkir dilakukan ke rekening Cargoline di Indonesia. Untuk jasa pembelian, dana ditransfer ke rekening penampungan sebelum belanja dilakukan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Barang apa saja yang tidak bisa dikirim?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Barang terlarang seperti narkotika, senjata, dan barang yang melanggar HAKI tidak dapat diproses. Untuk kategori khusus seperti baterai atau cairan, hubungi CS untuk aturan tambahan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah ada asuransi pengiriman?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Tersedia asuransi kargo opsional yang bisa ditambahkan saat order untuk melindungi nilai barang selama perjalanan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bagaimana jika barang rusak atau hilang?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Klaim dapat diajukan dengan bukti foto dan nomor manifest. Proses klaim mengikuti ketentuan asuransi yang dipilih saat order.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Apakah proses ini legal dan kena pajak impor?<span class="icon">+</span></button>
+        <div class="faq-a"><p>Ya, seluruh kiriman melalui proses customs clearance resmi dan dikenakan pajak impor sesuai ketentuan Bea Cukai yang berlaku.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section>
+  <div class="wrap">
+    <div class="cta-banner">
+      <h2>Siap mulai import barang pertama Anda?</h2>
+      <a href="https://wa.me/6281234567890" class="btn btn-dark" target="_blank" rel="noopener">Chat Tim Cargoline</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="brand" style="color:var(--chalk);"><span class="brand-mark">CL</span>Cargoline</div>
+        <p>Forwarder import China – Indonesia. Laut, udara, borongan, jasa pembelian, dan custom clearance dalam satu layanan.</p>
+      </div>
+      <div>
+        <h5>Gudang China</h5>
+        <p>Titik konsolidasi<br>di China</p>
+      </div>
+      <div>
+        <h5>Gudang Indonesia</h5>
+        <p>Kawasan Pergudangan<br>di Indonesia</p>
+      </div>
+      <div>
+        <h5>Kontak</h5>
+        <a href="https://wa.me/6281234567890">WhatsApp: +62 812-3456-7890</a><br>
+        <a href="mailto:cs@cargoline.id">cs@cargoline.id</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Cargoline. Seluruh hak cipta dilindungi.</span>
+      <span>Terdaftar sebagai PPJK — Nomor izin menyusul.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Cek resi (demo — belum terhubung ke sistem tracking asli)
+  function doTrack(){
+    var val = document.getElementById('trackInput').value.trim();
+    var box = document.getElementById('trackResult');
+    if(!val){ box.classList.remove('show'); return; }
+    box.innerHTML =
+      '<div class="row"><span>Nomor Manifest</span><b>'+val+'</b></div>' +
+      '<div class="row"><span>Status</span><b>Dalam Perjalanan Laut</b></div>' +
+      '<div class="row"><span>Lokasi Terakhir</span><b>Pelabuhan Indonesia</b></div>' +
+      '<div class="row"><span>Estimasi Tiba</span><b>18 Jul 2026</b></div>' +
+      '<div class="row" style="border-bottom:none;color:var(--steel);font-size:0.75rem;">*Contoh tampilan. Hubungkan ke sistem tracking Anda untuk data real-time.</div>';
+    box.classList.add('show');
+  }
+
+  // Kalkulator estimasi (angka ilustratif, bukan tarif resmi)
+  function doCalc(){
+    var weight = parseFloat(document.getElementById('calcWeight').value) || 0;
+    var mode = document.getElementById('calcMode').value;
+    var valueEl = document.getElementById('calcValue');
+    var subEl = document.getElementById('calcSub');
+
+    if(mode === 'fcl'){
+      valueEl.textContent = 'Perlu Quotation';
+      subEl.textContent = 'Kiriman FCL dihitung per kontainer — konsultasikan volume Anda ke tim kami.';
+      return;
+    }
+    if(weight <= 0){
+      valueEl.textContent = '—';
+      subEl.textContent = 'Masukkan berat kiriman terlebih dahulu.';
+      return;
+    }
+
+    var rateLow, rateHigh, eta;
+    if(mode === 'udara'){ rateLow = 45000; rateHigh = 65000; eta = '6–10 hari'; }
+    else { rateLow = 18000; rateHigh = 25000; eta = '25–35 hari'; }
+
+    var low = weight * rateLow;
+    var high = weight * rateHigh;
+    var fmt = function(n){ return 'Rp' + n.toLocaleString('id-ID'); };
+
+    valueEl.textContent = fmt(low) + ' – ' + fmt(high);
+    subEl.textContent = 'Untuk ' + weight + ' kg, estimasi tiba ' + eta + '.';
+  }
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var body = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(o){
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
